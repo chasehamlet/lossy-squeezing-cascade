@@ -1,0 +1,232 @@
+\documentclass[aps,pra,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newcommand{\sh}{\sinh\sigma}
+\newcommand{\ch}{\cosh\sigma}
+\newcommand{\nut}{\tilde\nu_-}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\ev}[1]{\langle #1\rangle}
+
+\begin{document}
+
+\title{Entanglement Persistence and Critical Transmission Thresholds\\
+in Cascaded Lossy Two-Mode Squeezing Networks}
+
+\author{Chase Hamlet}
+\affiliation{Independent Researcher}
+
+\date{December 31, 2026}
+
+\begin{abstract}
+We solve in closed form the Gaussian covariance matrix of a cascade of two-mode squeezers of gain $G=\cosh^2\sigma$ acting on one propagating mode, with pure loss of transmissivity $\eta$ after every stage. Either the amplified or the phase-conjugated output may propagate. Without loss, the newest pair has logarithmic negativity tending to $\log_2\cosh2\sigma$ ($\log_2 3\approx1.585$ bits at $G=2$). In the amplified routing any loss destroys the entanglement with each emitted mode after a finite number of stages, which we give exactly. The critical transmissivity for pairs is therefore $\eta=1$, not the gain-loss balance $1/G$. Entanglement across a cut of the chain never vanishes at finite depth in the amplified routing. In the conjugated routing it survives to infinite depth if and only if $\eta>\exp[-2\,\mathrm{arcsinh}(1/(2\sinh\sigma))]$, which is $(3-\sqrt5)/2\approx0.382$ at $G=2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Two-mode squeezing is the elementary entangling operation of continuous-variable quantum optics \cite{Braunstein2005,Weedbrook2012}. It describes parametric amplification, four-wave mixing and phase-conjugating mirrors \cite{Yariv1977}, where a mirror of conjugate reflectivity $\sinh^2\sigma$ emits that many photons per mode from vacuum \cite{Gaeta1988}. It also describes the Bogoliubov mixing of modes at a horizon \cite{Hawking1975,Agullo2023}. When one beam passes several such elements in sequence, every stage emits a new mode correlated with all earlier ones. The effect of loss on three- and four-mode versions has been studied for cascaded four-wave mixing \cite{Wei2018}. Here we treat a chain of arbitrary length.
+
+Our baseline is the lossless chain in Sec.~7 of Ref.~\cite{Hamlet2026b}, the second of two papers \cite{Hamlet2026a,Hamlet2026b}. There $\sh=1$ and the phase-conjugated output of each squeezer travels on. The propagating mode $b$ and the mode $e_j$ have, when $e_j$ is emitted, the logarithmic negativity
+\begin{equation}
+E_j=-\log_2\!\bigl(3j-\sqrt{9j^2-2j+1}\,\bigr)\;\to\;\log_2 3 ,
+\label{eq:base}
+\end{equation}
+and after $k\ge j$ stages the correlation strength
+\begin{equation}
+K(b_k,e_j)=\sqrt2\,j ,
+\label{eq:baseK}
+\end{equation}
+where $K(x,y)$ is the modulus of $\ev{xy}$ or $\ev{x\ad y}$, whichever is nonzero. Both results assume that no light is lost. We use only these covariance-matrix statements. Nothing below depends on the cosmological postulates of those papers.
+
+We ask how much loss per stage destroys infinite-range entanglement across the chain. The answer depends on which squeezer output propagates, and on whether one means entanglement of a pair of modes or across a cut.
+
+\section{Covariance matrix of the lossy cascade}
+
+\subsection{Model}
+
+Let $R=(x_b,p_b,x_{e_1},p_{e_1},\dots,x_{e_N},p_{e_N})^T$ with $\hbar=1$ and vacuum covariance $V_0=\tfrac12 I_{2(N+1)}$. Write $c=\ch$, $s=\sh$. Stage $j$ couples $b$ to a fresh vacuum mode $e_j$ through
+\begin{equation}
+S_2(\sigma)=\begin{pmatrix} c\,I_2 & s\,Z\\ s\,Z & c\,I_2\end{pmatrix},\quad
+\begin{aligned} b&\to c\,b+s\,e_j\ad,\\ e_j&\to c\,e_j+s\,b\ad,\end{aligned}
+\label{eq:S2}
+\end{equation}
+with $Z=\mathrm{diag}(1,-1)$. Pure loss then acts on $b$ alone,
+\begin{equation}
+V\to K_\eta VK_\eta^T+\tfrac{1-\eta}{2}P_b,\quad K_\eta=\mathrm{diag}(\sqrt\eta,\sqrt\eta,1,\dots,1),
+\label{eq:loss}
+\end{equation}
+where $P_b=\mathrm{diag}(1,1,0,\dots,0)$. We distinguish two routings. In routing S (signal) $b$ keeps the amplified output, as in Eq.~(\ref{eq:S2}). In routing C (conjugate) the two outputs are exchanged before the loss, so that $b\to c\,e_j+s\,b\ad$ and $e_j\to c\,b+s\,e_j\ad$. Routing C is that of Ref.~\cite{Hamlet2026b}.
+
+\subsection{Closed-form elements}
+
+Define $\lambda=\eta\cosh^2\sigma$ and $\mu=\eta\sinh^2\sigma=\lambda-\eta$. The occupation $n_k=\ev{b_k\ad b_k}$ obeys $n_k=\lambda n_{k-1}+\mu$ in routing S and $n_k=\mu(n_{k-1}+1)$ in routing C, with $n_0=0$. Hence
+\begin{equation}
+n_k^{\rm S}=\mu\,\frac{\lambda^k-1}{\lambda-1},\qquad
+n_k^{\rm C}=\mu\,\frac{1-\mu^k}{1-\mu},
+\label{eq:n}
+\end{equation}
+with limits $k\mu$ at $\lambda=1$ and $k$ at $\mu=1$. With $N_j\equiv n_{j-1}+1$, the emitted modes have $m_j=\ev{e_j\ad e_j}$,
+\begin{equation}
+m_j^{\rm S}=s^2N_j,\qquad m_j^{\rm C}=c^2N_j-1,
+\label{eq:m}
+\end{equation}
+and the correlations are, for $k\ge j$ and $i<j$,
+\begin{align}
+K(b_k,e_j)&=\sqrt\eta\,cs\,N_j\,x^{(k-j)/2},\label{eq:Kbe}\\
+K(e_i,e_j)&=\sqrt\eta\,cs\,N_i\,f\,x^{(j-i-1)/2},\label{eq:Kee}
+\end{align}
+with $(x,f)=(\lambda,s)$ in routing S and $(\mu,c)$ in routing C. In routing S the nonzero moments are $\ev{b_ke_j}$ and $\ev{e_i\ad e_j}$. In routing C each stage conjugates $b$, so $\ev{b_ke_j}$ is nonzero for even $k-j$ and $\ev{b_k\ad e_j}$ for odd $k-j$, while $\ev{e_ie_j}$ is nonzero for odd $j-i$ and $\ev{e_i\ad e_j}$ for even $j-i$. At $\eta=s=1$ routing C has $N_j=j$, Eq.~(\ref{eq:Kbe}) reduces to Eq.~(\ref{eq:baseK}), and Eq.~(\ref{eq:Kee}) to $2i$.
+
+In routing S the effective gain per stage is $\lambda=\eta\cosh^2\sigma$, and there are three regimes. (i) For $\lambda<1$ the occupation saturates at $\mu/(1-\lambda)$. (ii) At $\lambda=1$ stimulated gain balances loss, and spontaneous emission alone adds a constant $\tanh^2\sigma$ quanta per stage, so $n_k=k\tanh^2\sigma$. At $s=1$ this occurs at $\eta=1/2$. (iii) For $\lambda>1$ the occupation grows exponentially. In routing C the gain is $\mu$. The lossless chain at $s=1$ sits exactly at $\mu=1$, where $n_k=k$, and any loss makes $n_k$ saturate at $\eta/(1-\eta)$.
+
+\section{Negativity, sudden death and thresholds}
+
+\subsection{The newest pair}
+
+For a pair with nonzero $\ev{b_ke_j}$ the smallest partially transposed symplectic eigenvalue \cite{Duan2000,Simon2000,Vidal2002} satisfies
+\begin{equation}
+2\nut=n_k+m_j+1-\sqrt{(n_k-m_j)^2+4K^2},
+\label{eq:nu}
+\end{equation}
+and $E_j(k)=\max[0,-\log_2 2\nut]$ is positive if and only if
+\begin{equation}
+K(b_k,e_j)^2>n_k\,m_j .
+\label{eq:crit}
+\end{equation}
+A pair with only a $\ev{b\ad e}$ correlation has a covariance matrix no smaller than that of vacuum and is separable.
+
+For $k=j$ one finds $K^2-n_jm_j=\eta s^2N_j>0$, so the newest pair is always entangled. At $\eta=1$ both routings give
+\begin{equation}
+2\nut=N_j\cosh2\sigma-\sqrt{N_j^2\cosh^22\sigma-2N_j+1},
+\label{eq:fresh}
+\end{equation}
+so $E_j(j)\to\log_2\cosh2\sigma=\log_2(2\cosh^2\sigma-1)$ as $N_j\to\infty$. At $s=1$ this is Eq.~(\ref{eq:base}) identically in routing C, where $N_j=j$. In routing S the same function appears with $j$ replaced by $N_j=2^{\,j-1}$. With loss, $E_j(j)$ tends to $\log_2[(\lambda+s^2)/(\lambda+s^2-2\mu)]$ in routing S for $\lambda\ge1$, and to $-\log_2\{[\mu+c^2-(s^4+4\mu c^2)^{1/2}]/(1-\mu)\}$ in routing C for $\mu<1$.
+
+\subsection{Older pairs}
+
+\emph{Routing S.} Equations (\ref{eq:n})--(\ref{eq:Kbe}) combine to the identity
+\begin{align}
+K(b_k,e_j)^2-n_km_j&=\eta s^2N_j\,(1-D_{k-j}),\label{eq:id}\\
+D_m&=(1-\eta)\,c^2\sum_{i=0}^{m-1}\lambda^i .\label{eq:D}
+\end{align}
+$D_m$ is the total power gain from $b$, as it leaves stage $j$, into the next $m$ loss ports.
+
+\textbf{Theorem 1.} \emph{In routing S, $b_k$ and $e_j$ are entangled if and only if $D_{k-j}<1$. For every $\sigma>0$ and every $\eta<1$ this fails at a finite distance that does not depend on $j$. The critical transmissivity for infinite-range pair entanglement is $\eta_{\rm crit}^{\rm pair}(\sigma)=1$.}
+
+\emph{Proof.} The first statement is Eqs.~(\ref{eq:crit}) and (\ref{eq:id}). $D_m$ increases with $m$. It diverges for $\lambda\ge1$, and for $\lambda<1$ it tends to $(1-\eta)c^2/(1-\eta c^2)>1$. $\square$
+
+Summing Eq.~(\ref{eq:D}), the last stage at which $E_j(k)>0$ is
+\begin{equation}
+k_{\max}(j)=j+\lceil\rho\rceil-2,\;\;
+\rho=\frac{\ln[\mu/(1-\eta)]}{\ln\lambda},
+\label{eq:kmax}
+\end{equation}
+with $\rho=\coth^2\sigma$ at $\lambda=1$. The sudden death \cite{Yu2009} is exact, since $E_j(k)=0$ for all $k>k_{\max}$. For small loss $\rho\simeq\ln[s^2/(1-\eta)]/\ln c^2$, so the range grows only logarithmically as the loss is reduced. A pair at distance $m$ requires $\eta>\eta_m$ with $D_m(\eta_m)=1$. The first threshold is $\eta_1=\tanh^2\sigma$. At $s=1$ the sequence is $0.500$, $0.809$, $0.920$, $0.964$, $0.983,\dots\to1$ [Fig.~\ref{fig}(b)]. The gain-loss balance $\eta=1/\cosh^2\sigma$ is thus not the threshold. At $s=1$ and $\eta=1/2$ only the newest pair is entangled.
+
+Even at $\eta=1$, where $D_m=0$ and every pair is entangled at every finite depth, the negativity with a fixed $e_j$ decays,
+\begin{equation}
+E_j(k)\simeq\frac{2\sinh^2\sigma}{\ln2}\,(\cosh\sigma)^{-2(k-j+1)} .
+\label{eq:decay}
+\end{equation}
+The limit $\lim_{k\to\infty}E_j(k)$ is therefore zero for all $\eta$, and the value $\log_23$ belongs to the newest pair only.
+
+Theorem 1 has a simple meaning. The channel from the output of squeezer $j$ to $b_k$ has transmissivity $\eta\lambda^m$ and adds $\mu\sum_{i<m}\lambda^i$ quanta, with $m=k-j$. It is entanglement breaking \cite{Holevo2008} exactly when $D_m\ge1$. Beyond that distance $b_k$ is separable from $e_1,\dots,e_j$ taken together.
+
+\emph{Routing C.} One stage after emission the correlation of $b$ with $e_j$ is of the type $\ev{b\ad e_j}$ and the pair is separable. Later stages act locally on $b$, so it stays separable. Hence $k_{\max}(j)=j$ for all $\eta$, including $\eta=1$, although $K$ in Eq.~(\ref{eq:baseK}) does not decrease. The surviving pairs are neighboring emitted modes. $(e_j,e_{j+1})$ is entangled if and only if $(1-\eta)c^2N_j<1$, which at $s=1$ means $\eta^j>1/2$. No other emitted pair is entangled, and in routing S none is.
+
+\begin{table*}
+\caption{\label{tab}Results at $\sinh\sigma=1$ ($G=2$). $\eta_{\rm crit}^{\rm pair}=1$ in routing S, and $\eta_c=0.382$ for cuts in routing C. $E_1(\infty)=\lim_{k\to\infty}E_1(k)$; the entry $0^+$ means that $E_1(k)>0$ at every finite $k$. $E_{\rm new}=\lim_{j\to\infty}E_j(j)$. $E_{\rm cut}$ and $I_{\rm cut}$ are the logarithmic negativity and mutual information (bits) between $e_1$ and the rest of the chain, at $k=10$ unless marked $\infty$. $J$ is the last $j$ for which $(e_j,e_{j+1})$ is entangled. In routing C, $k_{\max}(1)=1$ and $E_1(\infty)=0$ in every row. The last row lies below $\eta_c$.}
+\begin{ruledtabular}
+\begin{tabular}{ccccccccccc}
+ & \multicolumn{6}{c}{Routing S (amplified output)} & \multicolumn{4}{c}{Routing C (conjugated output)}\\
+$\eta$ & $\lambda$ & $k_{\max}(1)$ & $E_1(\infty)$ & $E_{\rm new}$ & $E_{\rm cut}$ & $I_{\rm cut}$ & $E_{\rm new}$ & $J$ & $E_{\rm cut}(\infty)$ & $I_{\rm cut}$\\ \hline
+1.00 & 2.00 & $\infty$ & $0^+$ & 1.585 & 2.543 & 4.000 & 1.585 & $\infty$ & 2.543 & 4.000\\
+0.95 & 1.90 & 4 & 0 & 1.536 & $1.58\times10^{-1}$ & 1.793 & 1.521 & 13 & 1.889 & 3.042\\
+0.90 & 1.80 & 3 & 0 & 1.485 & $4.83\times10^{-2}$ & 1.602 & 1.457 & 6 & 1.614 & 2.681\\
+0.75 & 1.50 & 2 & 0 & 1.322 & $1.97\times10^{-3}$ & 1.219 & 1.262 & 2 & 1.043 & 2.008\\
+0.60 & 1.20 & 2 & 0 & 1.138 & $1.04\times10^{-4}$ & 0.927 & 1.061 & 1 & 0.596 & 1.534\\
+0.50 & 1.00 & 1 & 0 & 1.000 & $1.24\times10^{-5}$ & 0.755 & 0.922 & 0 & 0.321 & 1.260\\
+0.40 & 0.80 & 1 & 0 & 0.886 & $1.05\times10^{-6}$ & 0.594 & 0.775 & 0 & 0.049 & 1.004\\
+0.35 & 0.70 & 1 & 0 & 0.805 & $2.50\times10^{-7}$ & 0.516 & 0.698 & 0 & 0 & 0.879\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{\label{fig}(a) Entanglement against depth at $\sinh\sigma=1$. Circles: pair negativity $E_1(k)$ in routing S for $\eta=1$ (black) and the values marked; crosses mark the first stage at which it is exactly zero. For $\eta=1$ it decays as Eq.~(\ref{eq:decay}) but never vanishes. Orange: negativity of the cut $e_1|\text{rest}$ at $\eta=0.75$, which decays exponentially in routing S (dashed) and tends to a constant in routing C (dotted). (b) Phase diagram. Shading and numbers: distance $k_{\max}(j)-j$ over which pairs stay entangled in routing S. The boundaries are the thresholds $\eta_m(\sigma)$, which accumulate at $\eta=1$. Black dashed: gain-loss balance. Orange: $\eta_c(\sigma)$, Eq.~(\ref{eq:etac}), above which cut entanglement in routing C has infinite range.}
+\end{figure*}
+
+\subsection{Cuts of the chain}
+
+Let $A=\{e_1,\dots,e_j\}$ and $B=\{e_{j+1},\dots,e_k,b_k\}$.
+
+\textbf{Theorem 2.} \emph{(S) In routing S the cut $A|B$ is entangled at every depth $k\ge j$ for every $\eta>0$. (C) In routing C it is entangled at every depth if $\eta>\eta_c(\sigma)$, with a nonzero limit as $k\to\infty$, and is separable for all $k>j$ if $\eta\le\eta_c(\sigma)$, where}
+\begin{equation}
+\eta_c(\sigma)=\exp\!\left[-2\,\mathrm{arcsinh}\frac{1}{2\sinh\sigma}\right].
+\label{eq:etac}
+\end{equation}
+
+\emph{Proof.} All second moments conserve a U(1) charge, so positivity of the partial transpose splits into two Hermitian blocks. One starts positive and stays so, because every step is a congruence or adds a non-negative term. The other, $W$, contains $\ev{b\ad b}$ at $k=j$, and each fresh mode enters it as $\ev{ee\ad}=1$. The input of $e_j$ was vacuum. Inverting the squeezer shows that, just before the loss of stage $j$, $b\ad$ acts on the purified state as a linear combination of $e_j$ and, in routing C, $e_{j-1}\ad$. The Schur complement of $\ev{bb\ad}$ on $A$ is therefore $0$, and that of $\ev{b\ad b}$ is $-1$. After the loss it is $-\eta$, for every $j$ and $\sigma$, so $W$ has one negative eigenvalue at $k=j$.
+
+(S) Each later squeezer acts on $W$ as a congruence. The loss multiplies the row and column of $b$ by $\sqrt\eta$, which is also a congruence. By Sylvester's law of inertia the negative eigenvalue survives.
+
+(C) Stage $j+1$ conjugates $b$, and its loss acts as $W_{bb}\to\eta W_{bb}+(1-\eta)$, which is not a congruence. On the Schur complement of $A$ the block of $(e_{j+1},b_{j+1})$ becomes
+\begin{equation}
+\begin{pmatrix} s^2-\eta c^2 & \sqrt\eta\,cs(1-\eta)\\ \sqrt\eta\,cs(1-\eta) & \eta(c^2-\eta s^2)+1-\eta\end{pmatrix},
+\label{eq:block}
+\end{equation}
+with determinant $s^2(1-\eta)^2-\eta$. This is negative if and only if $\eta>\eta_c$. In that case stage $j+2$ transfers the negative direction to the emitted modes, which no later stage touches. If $\eta\le\eta_c$ the block is non-negative and the partial transpose is positive. The state is a mixture of locally displaced copies of one in which $A$ purifies $b_j$ before the loss, and there $A$ reduces to a single mode. For $1\times N$ modes positivity implies separability \cite{Werner2001}. $\square$
+
+The threshold $\eta_c$ solves $\sinh\sigma\,(1-\eta)=\sqrt\eta$ and equals $(3-\sqrt5)/2\approx0.382$ at $s=1$. It lies below $\tanh^2\sigma$ and is unrelated to either gain-loss balance ($\lambda=1$ or $\mu=1$). In routing S, for $\eta<1$, the cut negativity decays at large $k-j$ as
+\begin{equation}
+E_{A|B}\simeq\frac{2\eta\,(c^2-\eta)^2}{\ln2\,(1-\eta)^2c^4}\left(\frac{\eta}{c^2}\right)^{k-j},
+\label{eq:cutdecay}
+\end{equation}
+so a nonzero limit again requires $\eta=1$, but there is no sudden death.
+
+\subsection{Entropy and mutual information}
+
+Let $g(n)=(n+1)\log_2(n+1)-n\log_2n$. At $\eta=1$ the global state is pure, and the entanglement entropy of $A|B$ is $g(n_j)$ for every $k\ge j$. At $s=1$ it grows as $j+\log_2e$ in routing S and as $\log_2(ej)$ in routing C. With loss the global state is mixed, and Table~\ref{tab} lists the mutual information. For pairs in routing S with $\lambda>1$, $I(b_k\!:\!e_j)$ tends to
+\begin{equation}
+g(m_j)-g(m_j-\chi_j),\quad
+\chi_j=\frac{s^2N_j^2}{N_j-1+\mu/(\lambda-1)},
+\label{eq:MI}
+\end{equation}
+which is positive, whereas $I\to0$ for $\lambda\le1$. The balance $\eta\cosh^2\sigma=1$ is thus the threshold for infinite-range \emph{correlation}, not for entanglement.
+
+\section{Discussion}
+
+For cascaded parametric amplifiers or phase-conjugating four-wave mixers at $G=2$, losses of $1\%$, $5\%$ and $10\%$ per stage give $k_{\max}(1)=6$, $4$ and $3$ in routing S. In routing C neighboring emitted beams stay pairwise entangled for the first $68$, $13$ and $6$ stages. Pairwise tests with the propagating beam therefore fail after a few stages even in good hardware. A joint measurement across a cut can still reveal entanglement, in routing C at any depth for losses below $61.8\%$ per stage. Loss on an emitted mode, such as finite detector efficiency, multiplies both sides of Eq.~(\ref{eq:crit}) by the same factor and moves no pair threshold. Thermal noise in the loss ports can only reduce the ranges given here.
+
+The results carry over to sequential Bogoliubov transformations to the extent that each step mixes a single pair of modes and scattering or absorption acts as pure loss. They also bound the assumption that no light is lost in Sec.~7 of Ref.~\cite{Hamlet2026b}. With any loss, Eq.~(\ref{eq:baseK}) becomes $\sqrt2\,N_j\,\eta^{(k-j+1)/2}$ with $N_j=(1-\eta^j)/(1-\eta)$, and the entropy of the propagating mode saturates at $g[\eta/(1-\eta)]$ instead of growing without limit. Equation (\ref{eq:base}) describes each pair when it is created, not at later stages. The entanglement across cuts is far more robust and has infinite range for $\eta>0.382$. None of this uses or tests the postulates of Refs.~\cite{Hamlet2026a,Hamlet2026b}.
+
+The ingredients are standard. The note adds the exact solution for any chain length and separates three thresholds: $\eta=1$ for pairs and $\eta\cosh^2\sigma=1$ for correlations in routing S, and $\eta_c$ for cuts in routing C.
+
+\begin{acknowledgments}
+An AI model (Claude, Anthropic) was used for the derivations, the code and the drafting of the text. The author takes responsibility for the content.
+\end{acknowledgments}
+
+\emph{Data availability.} The script \texttt{verify\_cascade.py} checks the formulas against direct propagation of the covariance matrix and produces Table~\ref{tab} and Fig.~\ref{fig}.
+
+\begin{thebibliography}{99}
+\bibitem{Braunstein2005} S. L. Braunstein and P. van Loock, Quantum information with continuous variables, Rev. Mod. Phys. \textbf{77}, 513 (2005).
+\bibitem{Weedbrook2012} C. Weedbrook, S. Pirandola, R. Garc\'ia-Patr\'on, N. J. Cerf, T. C. Ralph, J. H. Shapiro, and S. Lloyd, Gaussian quantum information, Rev. Mod. Phys. \textbf{84}, 621 (2012).
+\bibitem{Yariv1977} A. Yariv and D. M. Pepper, Amplified reflection, phase conjugation, and oscillation in degenerate four-wave mixing, Opt. Lett. \textbf{1}, 16 (1977).
+\bibitem{Gaeta1988} A. L. Gaeta and R. W. Boyd, Quantum noise in phase conjugation, Phys. Rev. Lett. \textbf{60}, 2618 (1988).
+\bibitem{Hawking1975} S. W. Hawking, Particle creation by black holes, Commun. Math. Phys. \textbf{43}, 199 (1975).
+\bibitem{Agullo2023} I. Agullo, A. J. Brady, A. Delhom, and D. Kranas, Entanglement from rotating black holes in thermal baths, arXiv:2307.06215 (2023); Phys. Rev. D \textbf{110}, 025021 (2024).
+\bibitem{Wei2018} T. Wei, S. Lv, and J. Jing, Effect of losses on multipartite entanglement from cascaded four-wave mixing processes, J. Opt. Soc. Am. B \textbf{35}, 2806 (2018).
+\bibitem{Hamlet2026b} C. Hamlet, The Chase Model II: shared light, golden spin and the growth of nested black holes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25771180}{doi:10.5281/zenodo.25771180}.
+\bibitem{Hamlet2026a} C. Hamlet, The Chase Model I: an endless path from $3GM/c^2$ through nested black holes and universes, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25768320}{doi:10.5281/zenodo.25768320}.
+\bibitem{Duan2000} L.-M. Duan, G. Giedke, J. I. Cirac, and P. Zoller, Inseparability criterion for continuous variable systems, Phys. Rev. Lett. \textbf{84}, 2722 (2000).
+\bibitem{Simon2000} R. Simon, Peres-Horodecki separability criterion for continuous variable systems, Phys. Rev. Lett. \textbf{84}, 2726 (2000).
+\bibitem{Vidal2002} G. Vidal and R. F. Werner, Computable measure of entanglement, Phys. Rev. A \textbf{65}, 032314 (2002).
+\bibitem{Yu2009} T. Yu and J. H. Eberly, Sudden death of entanglement, Science \textbf{323}, 598 (2009).
+\bibitem{Holevo2008} A. S. Holevo, Entanglement-breaking channels in infinite dimensions, Probl. Inf. Transm. \textbf{44}, 171 (2008).
+\bibitem{Werner2001} R. F. Werner and M. M. Wolf, Bound entangled Gaussian states, Phys. Rev. Lett. \textbf{86}, 3658 (2001).
+\end{thebibliography}
+
+\end{document}
